@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water & Air Pollution Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a73e8;
+    --blue-light: #4fc3f7;
+    --green: #00c853;
+    --green-dark: #00897b;
+    --red: #f44336;
+    --orange: #ff9800;
+    --purple: #7c4dff;
+    --yellow: #ffd600;
+    --teal: #00bcd4;
+    --pink: #e91e63;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #555577;
+    --radius: 20px;
+    --shadow: 0 8px 32px rgba(26,115,232,0.13);
+    --shadow-lg: 0 16px 48px rgba(26,115,232,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #e3f2fd 40%, #e8f5e9 100%);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== FLOATING BG ELEMENTS ===== */
+  .bg-blobs {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .blob {
+    position: absolute; border-radius: 50%; opacity: 0.12; filter: blur(60px); animation: blobFloat 8s ease-in-out infinite;
+  }
+  .blob1 { width: 400px; height: 400px; background: var(--blue); top: -100px; left: -100px; animation-delay: 0s; }
+  .blob2 { width: 350px; height: 350px; background: var(--teal); bottom: 100px; right: -100px; animation-delay: 3s; }
+  .blob3 { width: 300px; height: 300px; background: var(--green); bottom: -50px; left: 30%; animation-delay: 1.5s; }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* ===== WRAPPER ===== */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 780px; margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ===== HEADER ===== */
+  .game-header {
+    text-align: center; margin-bottom: 28px;
+    animation: fadeDown 0.6s ease;
+  }
+  .game-header .logo {
+    font-size: 42px; margin-bottom: 6px;
+  }
+  .game-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.2; margin-bottom: 4px;
+  }
+  .game-header p {
+    color: var(--text-light); font-size: 0.95rem; font-weight: 600;
+  }
+
+  /* ===== SCREEN BASE ===== */
+  .screen {
+    display: none; animation: fadeUp 0.5s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0.7); opacity: 0; }
+    70%  { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-8px); }
+    40%,80% { transform: translateX(8px); }
+  }
+  @keyframes correctPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0,200,83,0.5); }
+    100% { box-shadow: 0 0 0 18px rgba(0,200,83,0); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  @keyframes progressGrow {
+    from { width: 0; } to { width: var(--target-width); }
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px 28px;
+    margin-bottom: 20px;
+  }
+
+  /* ===== REGISTRATION FORM ===== */
+  .form-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    color: var(--blue); text-align: center;
+    margin-bottom: 8px;
+  }
+  .form-subtitle {
+    text-align: center; color: var(--text-light);
+    font-size: 0.9rem; margin-bottom: 28px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-group label {
+    display: block; font-weight: 700; font-size: 0.85rem;
+    color: var(--text-light); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .form-group input, .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid #e0e7ff; border-radius: 12px;
+    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 600;
+    color: var(--text); background: #f8faff;
+    transition: border 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
+    background: #fff;
+  }
+  .form-group input.error { border-color: var(--red); }
+
+  .error-msg {
+    color: var(--red); font-size: 0.8rem; font-weight: 700;
+    margin-top: 4px; display: none;
+  }
+  .error-msg.show { display: block; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 32px;
+    border: none; border-radius: 50px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: #fff; box-shadow: 0 4px 20px rgba(26,115,232,0.35);
+    width: 100%; font-size: 1.05rem;
+  }
+  .btn-green {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #fff; box-shadow: 0 4px 20px rgba(0,200,83,0.35);
+  }
+  .btn-orange {
+    background: linear-gradient(135deg, var(--orange), #f57c00);
+    color: #fff; box-shadow: 0 4px 20px rgba(255,152,0,0.35);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--blue);
+    border: 2px solid var(--blue);
+  }
+  .btn-full { width: 100%; }
+
+  /* ===== INTRO SCREEN ===== */
+  .intro-hero {
+    text-align: center; padding: 20px 0;
+  }
+  .intro-emoji { font-size: 72px; animation: bounce 2s ease-in-out infinite; display: block; margin-bottom: 16px; }
+  .intro-title {
+    font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem,5vw,2.2rem);
+    font-weight: 800; line-height: 1.2; margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--teal), var(--green));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .intro-desc {
+    color: var(--text-light); font-size: 0.95rem; line-height: 1.7;
+    max-width: 500px; margin: 0 auto 24px;
+  }
+  .info-chips {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .chip {
+    background: #e8f0fe; color: var(--blue);
+    border-radius: 50px; padding: 8px 16px;
+    font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .chip.green { background: #e8f5e9; color: var(--green-dark); }
+  .chip.orange { background: #fff3e0; color: #e65100; }
+  .chip.purple { background: #ede7f6; color: var(--purple); }
+
+  .student-banner {
+    background: linear-gradient(135deg, #e8f0fe, #e3f2fd);
+    border-radius: 16px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px; border: 2px solid #c5d8fd;
+  }
+  .student-banner .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .student-banner .info { text-align: left; }
+  .student-banner .name { font-weight: 800; font-size: 1rem; color: var(--text); }
+  .student-banner .details { font-size: 0.82rem; color: var(--text-light); font-weight: 600; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-section {
+    margin-bottom: 20px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label { font-weight: 700; font-size: 0.85rem; color: var(--text-light); }
+  .progress-count { font-weight: 800; font-size: 0.9rem; color: var(--blue); }
+  .progress-bar-track {
+    height: 12px; background: #e0e7ff; border-radius: 99px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ===== SCORE ROW ===== */
+  .score-row {
+    display: flex; gap: 12px; margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .score-pill {
+    flex: 1; min-width: 100px;
+    background: #f8faff; border: 2px solid #e0e7ff;
+    border-radius: 14px; padding: 12px 16px; text-align: center;
+  }
+  .score-pill .val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem; font-weight: 800; color: var(--blue);
+    display: block;
+  }
+  .score-pill .lbl {
+    font-size: 0.75rem; font-weight: 700; color: var(--text-light);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .score-pill.green .val { color: var(--green-dark); }
+  .score-pill.red .val { color: var(--red); }
+
+  /* ===== QUESTION CARD ===== */
+  .question-type-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #e8f0fe; color: var(--blue);
+    border-radius: 50px; padding: 5px 14px;
+    font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .question-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    font-weight: 700; line-height: 1.5;
+    margin-bottom: 22px; color: var(--text);
+  }
+  .question-num {
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--text-light); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* ===== MCQ OPTIONS ===== */
+  .options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    width: 100%; text-align: left;
+    padding: 14px 18px; border-radius: 14px;
+    border: 2.5px solid #e0e7ff;
+    background: #f8faff; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.97rem; font-weight: 700;
+    color: var(--text); transition: all 0.18s; display: flex; align-items: center; gap: 12px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--blue); background: #eef2ff;
+    transform: translateX(4px);
+  }
+  .option-btn .opt-letter {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: #e0e7ff; color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800;
+    transition: all 0.18s;
+  }
+  .option-btn:hover:not(:disabled) .opt-letter { background: var(--blue); color: #fff; }
+  .option-btn.correct {
+    border-color: var(--green); background: #e8f5e9; color: var(--green-dark);
+    animation: correctPulse 0.6s ease;
+  }
+  .option-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .option-btn.wrong {
+    border-color: var(--red); background: #ffebee; color: var(--red);
+    animation: shake 0.4s ease;
+  }
+  .option-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+  .option-btn.reveal { border-color: var(--green); background: #e8f5e9; }
+  .option-btn:disabled { cursor: default; }
+
+  /* ===== TRUE/FALSE ===== */
+  .tf-row { display: flex; gap: 12px; }
+  .tf-btn {
+    flex: 1; padding: 18px; border-radius: 16px;
+    border: 2.5px solid #e0e7ff; background: #f8faff;
+    cursor: pointer; font-family: 'Poppins', sans-serif;
+    font-size: 1rem; font-weight: 700; color: var(--text);
+    transition: all 0.18s; display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+  }
+  .tf-btn .tf-icon { font-size: 28px; }
+  .tf-btn:hover:not(:disabled) { transform: translateY(-3px); }
+  .tf-btn.true-btn:hover:not(:disabled) { border-color: var(--green); background: #e8f5e9; }
+  .tf-btn.false-btn:hover:not(:disabled) { border-color: var(--red); background: #ffebee; }
+  .tf-btn.correct { border-color: var(--green); background: #e8f5e9; color: var(--green-dark); animation: correctPulse 0.6s ease; }
+  .tf-btn.wrong { border-color: var(--red); background: #ffebee; color: var(--red); animation: shake 0.4s ease; }
+  .tf-btn.reveal { border-color: var(--green); background: #e8f5e9; }
+  .tf-btn:disabled { cursor: default; }
+
+  /* ===== FILL IN BLANK ===== */
+  .fitb-container { display: flex; flex-direction: column; gap: 12px; }
+  .fitb-input {
+    padding: 14px 18px;
+    border: 2.5px solid #e0e7ff; border-radius: 14px;
+    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--text); background: #f8faff;
+    transition: border 0.2s; outline: none; width: 100%;
+  }
+  .fitb-input:focus { border-color: var(--blue); background: #fff; }
+  .fitb-input.correct { border-color: var(--green); background: #e8f5e9; }
+  .fitb-input.wrong { border-color: var(--red); background: #ffebee; animation: shake 0.4s ease; }
+
+  /* ===== MATCHING ===== */
+  .match-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  @media (max-width: 480px) { .match-container { grid-template-columns: 1fr; } }
+  .match-col-label {
+    font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-light); margin-bottom: 8px;
+    text-align: center;
+  }
+  .match-items { display: flex; flex-direction: column; gap: 8px; }
+  .match-item {
+    padding: 12px 14px; border-radius: 12px;
+    background: #f0f4ff; border: 2px solid #e0e7ff;
+    font-weight: 700; font-size: 0.9rem; text-align: center;
+    cursor: pointer; transition: all 0.18s;
+    user-select: none;
+  }
+  .match-item.left-item:hover { border-color: var(--blue); background: #eef2ff; }
+  .match-item.selected-left { border-color: var(--blue); background: #dbeafe; color: var(--blue); }
+  .match-item.right-item:hover { border-color: var(--purple); background: #ede7f6; }
+  .match-item.matched-correct { border-color: var(--green); background: #e8f5e9; color: var(--green-dark); cursor: default; }
+  .match-item.matched-wrong { border-color: var(--red); background: #ffebee; color: var(--red); animation: shake 0.3s ease; cursor: default; }
+  .match-submit-btn { margin-top: 12px; }
+
+  /* ===== SCENARIO ===== */
+  .scenario-box {
+    background: linear-gradient(135deg, #e8f0fe, #e3f2fd);
+    border: 2px solid #c5d8fd; border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 18px;
+    font-size: 0.93rem; line-height: 1.6; font-weight: 600;
+    color: var(--text);
+  }
+  .scenario-box::before {
+    content: '🔍 Scenario: ';
+    font-weight: 800; color: var(--blue);
+  }
+
+  /* ===== FEEDBACK OVERLAY ===== */
+  .feedback-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .feedback-overlay.show { display: flex; }
+  .feedback-box {
+    background: #fff; border-radius: 24px;
+    padding: 32px 28px; max-width: 420px; width: 100%;
+    text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,0.22);
+    animation: popIn 0.35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .feedback-icon { font-size: 56px; margin-bottom: 12px; display: block; }
+  .feedback-title {
+    font-family: 'Poppins', sans-serif; font-size: 1.5rem;
+    font-weight: 800; margin-bottom: 8px;
+  }
+  .feedback-title.correct { color: var(--green-dark); }
+  .feedback-title.wrong { color: var(--red); }
+  .feedback-explanation {
+    font-size: 0.9rem; color: var(--text-light); line-height: 1.6;
+    margin-bottom: 20px; font-weight: 600;
+  }
+  .points-badge {
+    display: inline-block; padding: 6px 20px;
+    background: linear-gradient(135deg, var(--yellow), #ffa000);
+    color: #fff; border-radius: 50px;
+    font-weight: 800; font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  /* ===== BADGES ===== */
+  .badges-section { margin-top: 20px; }
+  .badges-title {
+    font-size: 0.82rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-light); margin-bottom: 10px;
+  }
+  .badges-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge-item {
+    background: #f8faff; border: 2px solid #e0e7ff;
+    border-radius: 12px; padding: 8px 14px;
+    font-size: 0.82rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.3s;
+  }
+  .badge-item.earned {
+    background: linear-gradient(135deg, #fff9c4, #fffde7);
+    border-color: var(--yellow);
+    color: #f57f17;
+    animation: popIn 0.4s ease;
+  }
+  .badge-item.locked { opacity: 0.45; filter: grayscale(0.6); }
+
+  /* ===== RESULTS SCREEN ===== */
+  .result-hero {
+    text-align: center; padding: 20px 0;
+  }
+  .result-big-score {
+    width: 140px; height: 140px; border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .result-big-score .score-num {
+    font-size: 2.5rem; font-weight: 900; color: #fff; line-height: 1;
+  }
+  .result-big-score .score-denom {
+    font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.85);
+  }
+  .result-big-score.pass {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+  }
+  .result-big-score.fail {
+    background: linear-gradient(135deg, #ef5350, var(--red));
+  }
+
+  .result-title {
+    font-family: 'Poppins', sans-serif; font-size: 1.7rem;
+    font-weight: 800; margin-bottom: 8px;
+  }
+  .result-title.pass { color: var(--green-dark); }
+  .result-title.fail { color: var(--red); }
+
+  .result-subtitle {
+    color: var(--text-light); font-size: 0.95rem;
+    font-weight: 600; margin-bottom: 24px; line-height: 1.6;
+  }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-bottom: 24px;
+  }
+  @media (max-width: 480px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card {
+    background: #f8faff; border-radius: 16px; padding: 16px 12px;
+    text-align: center; border: 2px solid #e0e7ff;
+  }
+  .stat-card .stat-val {
+    font-family: 'Poppins', sans-serif; font-size: 1.5rem;
+    font-weight: 800; display: block; margin-bottom: 4px;
+  }
+  .stat-card .stat-lbl {
+    font-size: 0.75rem; font-weight: 700; color: var(--text-light);
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+
+  .result-actions { display: flex; flex-direction: column; gap: 12px; }
+  .result-actions .btn { font-size: 1rem; }
+
+  /* ===== RETRY SCREEN ===== */
+  .retry-hero { text-align: center; padding: 20px 0; }
+  .retry-icon { font-size: 72px; display: block; margin-bottom: 16px; animation: bounce 1.5s ease-in-out infinite; }
+
+  /* ===== SENDING OVERLAY ===== */
+  .sending-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+  }
+  .sending-overlay.show { display: flex; }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 4px solid #e0e7ff;
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .sending-text { font-weight: 700; font-size: 1rem; color: var(--text-light); }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px;
+    border-radius: 2px; z-index: 9998; pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+
+  /* ===== CERTIFICATE ===== */
+  #certificate-area {
+    display: none;
+    background: #fff;
+    margin-top: 20px;
+  }
+  .certificate {
+    border: 8px solid transparent;
+    border-image: linear-gradient(135deg, var(--blue), var(--teal), var(--green)) 1;
+    padding: 32px 28px;
+    position: relative; overflow: hidden;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+  .cert-watermark {
+    position: absolute; font-size: 120px; opacity: 0.04;
+    font-weight: 900; color: var(--blue);
+    top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-30deg);
+    pointer-events: none; white-space: nowrap;
+  }
+  .cert-header { text-align: center; margin-bottom: 20px; }
+  .cert-school-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: #fff; border-radius: 50px; padding: 8px 20px;
+    font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+  }
+  .cert-title-main {
+    font-size: clamp(1.3rem,4vw,1.8rem); font-weight: 900;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .cert-title-sub {
+    font-size: 0.85rem; color: var(--text-light); font-weight: 600;
+  }
+  .cert-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--blue), var(--teal), transparent);
+    margin: 20px 0; border-radius: 2px;
+  }
+  .cert-awarded { text-align: center; margin-bottom: 8px; }
+  .cert-awarded p { font-size: 0.85rem; color: var(--text-light); font-weight: 600; }
+  .cert-name {
+    font-size: clamp(1.5rem,5vw,2.2rem); font-weight: 900;
+    color: var(--text); text-align: center;
+    border-bottom: 3px solid var(--blue); padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .cert-info-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 20px;
+  }
+  @media (max-width: 480px) { .cert-info-row { grid-template-columns: 1fr; } }
+  .cert-info-item {
+    background: #f0f4ff; border-radius: 12px; padding: 12px 14px;
+  }
+  .cert-info-item .ci-label {
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-light); margin-bottom: 2px;
+  }
+  .cert-info-item .ci-val {
+    font-size: 0.95rem; font-weight: 800; color: var(--text);
+  }
+  .cert-score-row {
+    display: flex; justify-content: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .cert-score-badge {
+    padding: 10px 24px; border-radius: 50px;
+    font-size: 1rem; font-weight: 800; color: #fff;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cert-score-badge.pass { background: linear-gradient(135deg, var(--green), var(--green-dark)); }
+  .cert-score-badge.fail { background: linear-gradient(135deg, #ef5350, var(--red)); }
+  .cert-score-pct { background: linear-gradient(135deg, var(--blue), var(--teal)); }
+  .cert-footer {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 16px; flex-wrap: wrap; gap: 12px;
+  }
+  .cert-sig { text-align: center; }
+  .cert-sig-line {
+    width: 120px; height: 2px; background: #333;
+    margin: 8px auto 4px;
+  }
+  .cert-sig p { font-size: 0.75rem; color: var(--text-light); font-weight: 600; }
+  .cert-footer-logo { font-size: 28px; text-align: center; }
+  .cert-date-area { text-align: right; font-size: 0.78rem; color: var(--text-light); font-weight: 600; }
+
+  /* ===== TEACHER GUIDE ===== */
+  #teacher-guide {
+    margin-top: 48px; border-top: 2px dashed #e0e7ff; padding-top: 32px;
+  }
+  .guide-header {
+    text-align: center; margin-bottom: 28px;
+  }
+  .guide-header h2 {
+    font-family: 'Poppins', sans-serif; font-size: 1.4rem;
+    font-weight: 800; color: var(--blue);
+  }
+  .guide-header p { color: var(--text-light); font-size: 0.9rem; margin-top: 6px; }
+  .guide-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  @media (max-width: 560px) { .guide-grid { grid-template-columns: 1fr; } }
+  .guide-card {
+    background: #f8faff; border: 2px solid #e0e7ff; border-radius: 16px; padding: 20px;
+  }
+  .guide-card h3 {
+    font-size: 0.95rem; font-weight: 800; color: var(--blue);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .guide-card ul {
+    list-style: none; display: flex; flex-direction: column; gap: 6px;
+  }
+  .guide-card ul li {
+    font-size: 0.85rem; color: var(--text-light); font-weight: 600;
+    padding-left: 14px; position: relative; line-height: 1.5;
+  }
+  .guide-card ul li::before {
+    content: '→'; position: absolute; left: 0; color: var(--blue);
+  }
+
+  /* ===== SOUND TOGGLE ===== */
+  .sound-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 100;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; box-shadow: var(--shadow);
+    border: none; cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .sound-toggle:hover { transform: scale(1.1); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body > *:not(#certificate-area) { display: none !important; }
+    #certificate-area { display: block !important; }
+    .certificate { border: 8px solid #1a73e8 !important; }
+  }
+
+  /* Animations for answer feedback */
+  .slide-in { animation: fadeUp 0.3s ease; }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+<button class="sound-toggle" id="soundToggle" title="Toggle Sound" onclick="toggleSound()">🔊</button>
+
+<div class="wrapper">
+  <header class="game-header">
+    <div class="logo">🌍</div>
+    <h1>Water & Air Pollution Quiz</h1>
+    <p>Interactive Science Activity</p>
+  </header>
+
+  <!-- =============================== SCREEN: REGISTRATION =============================== -->
+  <div class="screen active" id="screen-register">
+    <div class="card">
+      <div class="form-title">📋 Student Registration</div>
+      <div class="form-subtitle">Please fill in all fields to begin the activity.</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>👤 Student Name</label>
+          <input type="text" id="inp-name" placeholder="Your full name" />
+          <div class="error-msg" id="err-name">Please enter your name.</div>
+        </div>
+        <div class="form-group">
+          <label>👩‍🏫 Teacher Name</label>
+          <input type="text" id="inp-teacher" placeholder="Your teacher's name" />
+          <div class="error-msg" id="err-teacher">Please enter your teacher's name.</div>
+        </div>
+        <div class="form-group">
+          <label>🏫 School Name</label>
+          <input type="text" id="inp-school" placeholder="Your school name" />
+          <div class="error-msg" id="err-school">Please enter your school name.</div>
+        </div>
+        <div class="form-group">
+          <label>📚 Grade</label>
+          <select id="inp-grade">
+            <option value="">-- Select Grade --</option>
+            <option value="Grade 4">Grade 4</option>
+            <option value="Grade 5">Grade 5</option>
+            <option value="Grade 6">Grade 6</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+          </select>
+          <div class="error-msg" id="err-grade">Please select your grade.</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="submitRegistration()">
+        🚀 Start Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- =============================== SCREEN: INTRO =============================== -->
+  <div class="screen" id="screen-intro">
+    <div class="card">
+      <div class="intro-hero">
+        <span class="intro-emoji">🌊</span>
+        <h2 class="intro-title">Water & Air Pollution Quiz</h2>
+        <p class="intro-desc">
+          Test your knowledge of water resources, pollution, and air quality.
+          Answer 10 questions carefully — think before you click!
+        </p>
+        <div class="info-chips">
+          <span class="chip">❓ 10 Questions</span>
+          <span class="chip green">⭐ 10 Points Each</span>
+          <span class="chip orange">⏱️ Take Your Time</span>
+          <span class="chip purple">🏅 Earn Badges</span>
+        </div>
+      </div>
+
+      <div class="student-banner">
+        <div class="avatar">🎓</div>
+        <div class="info">
+          <div class="name" id="intro-student-name">—</div>
+          <div class="details" id="intro-student-details">—</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startGame()">
+        ▶️ Begin Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- =============================== SCREEN: GAME =============================== -->
+  <div class="screen" id="screen-game">
+    <div class="card" id="game-card">
+
+      <div class="progress-section">
+        <div class="progress-top">
+          <span class="progress-label">Progress</span>
+          <span class="progress-count" id="progress-count">1 / 10</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-pill">
+          <span class="val" id="hud-score">0</span>
+          <span class="lbl">Score</span>
+        </div>
+        <div class="score-pill green">
+          <span class="val" id="hud-correct">0</span>
+          <span class="lbl">Correct</span>
+        </div>
+        <div class="score-pill red">
+          <span class="val" id="hud-wrong">0</span>
+          <span class="lbl">Wrong</span>
+        </div>
+        <div class="score-pill">
+          <span class="val" id="hud-pct">0%</span>
+          <span class="lbl">%</span>
+        </div>
+      </div>
+
+      <div id="question-area"></div>
+
+      <div class="badges-section" id="badges-section">
+        <div class="badges-title">🏅 Badges</div>
+        <div class="badges-row" id="badges-row"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================== SCREEN: RETRY =============================== -->
+  <div class="screen" id="screen-retry">
+    <div class="card">
+      <div class="retry-hero">
+        <span class="retry-icon">💪</span>
+        <h2 style="font-family:Poppins;font-size:1.6rem;font-weight:800;color:var(--orange);margin-bottom:12px;">
+          Keep Trying!
+        </h2>
+        <p id="retry-message" style="color:var(--text-light);font-size:0.95rem;line-height:1.7;font-weight:600;margin-bottom:24px;">
+          You scored below 50%. Review the concepts and try again!
+        </p>
+        <div style="background:#fff9f0;border:2px solid #ffe082;border-radius:16px;padding:16px 20px;margin-bottom:24px;text-align:left;">
+          <div style="font-weight:800;font-size:0.9rem;color:#e65100;margin-bottom:10px;">📝 Questions to Review:</div>
+          <div id="retry-wrong-list" style="color:var(--text-light);font-size:0.88rem;font-weight:600;line-height:1.8;"></div>
+        </div>
+        <button class="btn btn-orange btn-full" onclick="retryQuiz()">
+          🔄 Retry Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================== SCREEN: RESULTS =============================== -->
+  <div class="screen" id="screen-results">
+    <div class="card">
+      <div class="result-hero">
+        <div class="result-big-score" id="result-score-circle">
+          <span class="score-num" id="result-score-num">0</span>
+          <span class="score-denom">/ 10</span>
+        </div>
+        <h2 class="result-title" id="result-title">Well Done!</h2>
+        <p class="result-subtitle" id="result-subtitle">You completed the quiz.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-val" id="stat-pct" style="color:var(--blue)">0%</span>
+            <span class="stat-lbl">Percentage</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-correct" style="color:var(--green-dark)">0</span>
+            <span class="stat-lbl">Correct</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-wrong" style="color:var(--red)">0</span>
+            <span class="stat-lbl">Wrong</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-attempt" style="color:var(--purple)">1</span>
+            <span class="stat-lbl">Attempt #</span>
+          </div>
+          <div class="stat-card" style="grid-column: span 2;">
+            <span class="stat-val" id="stat-wrong-qs" style="font-size:1rem;color:var(--orange)">—</span>
+            <span class="stat-lbl">Wrong Questions</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div class="badges-title">🏆 Earned Badges</div>
+          <div class="badges-row" id="result-badges-row" style="justify-content:center;margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-green btn-full" onclick="showCertificate()">
+          🎓 View Certificate
+        </button>
+        <button class="btn btn-primary btn-full" onclick="downloadCertificate()">
+          💾 Download Certificate
+        </button>
+        <button class="btn btn-ghost btn-full" onclick="retryQuiz()">
+          🔄 Play Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<!-- =============================== FEEDBACK OVERLAY =============================== -->
+<div class="feedback-overlay" id="feedbackOverlay">
+  <div class="feedback-box">
+    <span class="feedback-icon" id="fb-icon">✅</span>
+    <div class="feedback-title" id="fb-title">Correct!</div>
+    <div class="points-badge" id="fb-points">+10 Points</div>
+    <p class="feedback-explanation" id="fb-explanation"></p>
+    <button class="btn btn-primary" style="min-width:160px;" onclick="closeFeedback()">
+      Next ▶
+    </button>
+  </div>
+</div>
+
+<!-- =============================== SENDING OVERLAY =============================== -->
+<div class="sending-overlay" id="sendingOverlay">
+  <div class="spinner"></div>
+  <div class="sending-text" id="sendingText">Sending your results… 📤</div>
+</div>
+
+<!-- =============================== CERTIFICATE AREA =============================== -->
+<div id="certificate-area">
+  <div class="certificate" id="certificate-content">
+    <div class="cert-watermark">SCIENCE</div>
+    <div class="cert-header">
+      <div class="cert-school-badge">🌍 Science Department</div>
+      <div class="cert-title-main">Certificate of Completion</div>
+      <div class="cert-title-sub">Water & Air Pollution Interactive Quiz</div>
+    </div>
+    <div class="cert-divider"></div>
+    <div class="cert-awarded">
+      <p>This certificate is proudly awarded to</p>
+    </div>
+    <div class="cert-name" id="cert-name">Student Name</div>
+    <div class="cert-info-row">
+      <div class="cert-info-item">
+        <div class="ci-label">Teacher</div>
+        <div class="ci-val" id="cert-teacher">—</div>
+      </div>
+      <div class="cert-info-item">
+        <div class="ci-label">School</div>
+        <div class="ci-val" id="cert-school">—</div>
+      </div>
+      <div class="cert-info-item">
+        <div class="ci-label">Grade</div>
+        <div class="ci-val" id="cert-grade">—</div>
+      </div>
+      <div class="cert-info-item">
+        <div class="ci-label">Date</div>
+        <div class="ci-val" id="cert-date">—</div>
+      </div>
+    </div>
+    <div class="cert-score-row">
+      <div class="cert-score-badge cert-score-pct">
+        📊 <span id="cert-pct">0%</span>
+      </div>
+      <div class="cert-score-badge" id="cert-result-badge">
+        ✅ Pass
+      </div>
+    </div>
+    <div class="cert-info-item" style="text-align:center;margin-bottom:16px;">
+      <div class="ci-label">Score</div>
+      <div class="ci-val" id="cert-score">—</div>
+    </div>
+    <div class="cert-divider"></div>
+    <div class="cert-footer">
+      <div class="cert-sig">
+        <div class="cert-sig-line"></div>
+        <p id="cert-teacher-sig">Teacher Name</p>
+        <p>Class Teacher</p>
+      </div>
+      <div class="cert-footer-logo">🌿🌊💧</div>
+      <div class="cert-date-area">
+        <p id="cert-date-footer">—</p>
+        <p>Science Department</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== TEACHER GUIDE =============================== -->
+<div id="teacher-guide">
+  <div class="wrapper">
+    <div class="guide-header">
+      <h2>👩‍🏫 Teacher Guide</h2>
+      <p>Everything you need to use this activity in your classroom.</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+          <li>Understand the importance of freshwater and its distribution</li>
+          <li>Identify human impacts on water resources</li>
+          <li>Explain causes and effects of water pollution</li>
+          <li>Define air pollution and its major sources</li>
+          <li>Describe the effects of acid rain, smog, and CFCs</li>
+          <li>Identify strategies to reduce pollution</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>📖 How to Use</h3>
+        <ul>
+          <li>Share the HTML file with students via Google Classroom, LMS, or USB</li>
+          <li>Students open it in any browser (Chrome recommended)</li>
+          <li>No internet required once the file is opened</li>
+          <li>Results automatically sent to your Google Sheet</li>
+          <li>Students failing below 50% must retry before completing</li>
+          <li>A certificate is generated for all passing students</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>📊 Google Sheets Data</h3>
+        <ul>
+          <li>All results saved automatically in real-time</li>
+          <li>View wrong questions per student in "Wrong Questions" column</li>
+          <li>Dashboard tab shows pass rate, avg score, most missed question</li>
+          <li>Filter by teacher name to see your class only</li>
+          <li>Use "Wrong Questions" column to plan re-teaching sessions</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>🏆 Scoring & Certificates</h3>
+        <ul>
+          <li>10 questions × 10 points = 100 points total</li>
+          <li>Pass threshold: 50% (5/10 correct)</li>
+          <li>Students below 50% must retry automatically</li>
+          <li>Certificate generated on pass with name, school, grade</li>
+          <li>Certificates printable using the Download button</li>
+          <li>Badges awarded for streaks and performance levels</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== JAVASCRIPT =============================== -->
+<script>
+// ========== GOOGLE SHEET URL ==========
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwtndN438cFi2farHHMmlJklqnvtkxGE9_JLBAWwbhxMghJPBBr2wy9eLyT1F_asn4t/exec";
+
+// ========== STUDENT STATE ==========
+let student = { name:'', teacher:'', school:'', grade:'' };
+let score = 0, correctCount = 0, wrongCount = 0;
+let currentQ = 0, attemptNumber = 1;
+let wrongQuestions = [];
+let currentStreak = 0;
+let earnedBadges = [];
+let soundEnabled = true;
+let selectedMatchLeft = null;
+let matchedPairs = 0;
+let matchCorrectCount = 0;
+let pendingNext = false;
+
+// ========== SOUND ENGINE ==========
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  return audioCtx;
+}
+
+function playTone(freq, type='sine', duration=0.2, vol=0.3, delay=0) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + duration + 0.05);
+  } catch(e){}
+}
+
+function playCorrect() {
+  playTone(523, 'triangle', 0.12, 0.3);
+  playTone(659, 'triangle', 0.12, 0.3, 0.12);
+  playTone(784, 'triangle', 0.18, 0.3, 0.24);
+}
+
+function playWrong() {
+  playTone(330, 'sawtooth', 0.1, 0.2);
+  playTone(277, 'sawtooth', 0.2, 0.2, 0.1);
+}
+
+function playComplete() {
+  [523, 659, 784, 1047].forEach((f,i) => playTone(f,'triangle',0.15,0.25,i*0.12));
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+// ========== QUESTION BANK (28 questions total, pick 10 randomly) ==========
+const ALL_QUESTIONS = [
+  // MCQ - Water
+  {
+    type:'mcq', topic:'Water',
+    q:'Why is water important for life on Earth?',
+    options:['Only plants need water','Water is essential for all living organisms','Water is only used for farming','Humans do not need freshwater'],
+    correct:1,
+    explanation:'Water is essential for ALL living organisms — plants, animals, and humans all depend on water to survive and carry out life processes.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'Approximately how much of Earth\'s total water is freshwater?',
+    options:['50%','25%','3%','75%'],
+    correct:2,
+    explanation:'Only about 3% of Earth\'s water is freshwater! Most of it is frozen in glaciers and ice caps, leaving very little for us to use.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'Which human activity uses the most water globally?',
+    options:['Transportation','Agriculture','Recreation','Cooking'],
+    correct:1,
+    explanation:'Agriculture (farming) uses by far the most water globally — about 70% of freshwater withdrawals are used for irrigation to grow food.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'What is one benefit of building dams and reservoirs?',
+    options:['They increase pollution','They block roads','They help store water and control floods','They dry rivers immediately'],
+    correct:2,
+    explanation:'Dams and reservoirs store water for drinking, irrigation, and hydroelectric power. They also help manage floods and maintain water supply during dry seasons.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'Which of the following is a NEGATIVE effect of dams?',
+    options:['They provide electricity','They store water','They block fish migration','They help irrigation'],
+    correct:2,
+    explanation:'While dams have many benefits, they can block fish migration routes. Fish like salmon need to swim upstream to reproduce, and dams can prevent this.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'Groundwater is stored underground in rock formations called:',
+    options:['Oceans','Clouds','Aquifers','Rivers'],
+    correct:2,
+    explanation:'Aquifers are underground layers of rock that hold large amounts of groundwater. People drill wells into aquifers to access this water.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'What may happen if groundwater is overused and extracted too quickly?',
+    options:['More rainfall','Sinkholes can form','Oceans disappear','Plants grow faster'],
+    correct:1,
+    explanation:'When too much groundwater is pumped out, the ground above can lose support and collapse — forming sinkholes. This can damage buildings and roads.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'Which of the following is a source of water pollution?',
+    options:['Oil spills','Garbage','Industrial waste','All of the above'],
+    correct:3,
+    explanation:'All of these are sources of water pollution! Oil spills, garbage dumped in water, and industrial waste all contaminate rivers, lakes, and oceans.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'When excess nutrients enter a body of water, they can cause:',
+    options:['Snowstorms','Algal blooms','Earthquakes','Sinkholes'],
+    correct:1,
+    explanation:'Excess nutrients (like fertilizers) cause algae to grow rapidly — this is called an algal bloom. It can block sunlight and reduce oxygen, harming aquatic life.'
+  },
+  {
+    type:'mcq', topic:'Water',
+    q:'Which action BEST helps conserve water at home?',
+    options:['Leaving taps running','Taking longer showers','Fixing leaks','Throwing plastic into rivers'],
+    correct:2,
+    explanation:'Fixing leaks is one of the most effective ways to save water. A dripping tap can waste hundreds of liters of water every day!'
+  },
+  // MCQ - Air
+  {
+    type:'mcq', topic:'Air',
+    q:'What is air pollution?',
+    options:['The movement of air in the atmosphere','The contamination of air by harmful substances','The cooling of Earth\'s surface','The natural cleaning of the atmosphere'],
+    correct:1,
+    explanation:'Air pollution is the contamination of the atmosphere with harmful substances such as gases, chemicals, and particles that can harm living things and the environment.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Which of the following is a MAJOR cause of air pollution?',
+    options:['Planting trees','Recycling paper','Burning fossil fuels','Using solar energy'],
+    correct:2,
+    explanation:'Burning fossil fuels (coal, oil, and gas) releases harmful gases like carbon dioxide, sulfur dioxide, and nitrogen oxides — major causes of air pollution.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Photochemical smog forms when nitrogen and carbon compounds react with:',
+    options:['Rainwater','Snow','Sunlight','Wind'],
+    correct:2,
+    explanation:'Photochemical smog forms when pollutants from vehicle exhausts and industry react with sunlight. It creates a brownish haze and can irritate the eyes and lungs.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Which gas found in the LOWER atmosphere can make breathing difficult?',
+    options:['Oxygen','Nitrogen','Carbon dioxide','Ozone'],
+    correct:3,
+    explanation:'Ozone at ground level (lower atmosphere) is a pollutant! It can cause breathing problems, especially for people with asthma. This is different from the protective ozone layer high in the atmosphere.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'What do CFCs (chlorofluorocarbons) damage in the upper atmosphere?',
+    options:['Clouds','Ozone layer','Water vapor','Nitrogen gas'],
+    correct:1,
+    explanation:'CFCs, once used in refrigerators and aerosol sprays, rise into the stratosphere and break down ozone molecules. The ozone layer protects us from harmful UV radiation.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Which of the following is an example of particulate matter (tiny solid/liquid particles in air)?',
+    options:['Smoke','Oxygen','Water vapor','Helium'],
+    correct:0,
+    explanation:'Smoke contains tiny solid particles called particulate matter. These particles are so small they can enter the lungs and cause serious health problems like asthma and bronchitis.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Normal rainwater has a pH of about 5.6. Acid precipitation has a LOWER pH than this. Which pH would indicate acid rain?',
+    options:['2.0','4.0','5.6','7.0'],
+    correct:0,
+    explanation:'Acid rain typically has a pH of 4.0 or lower (pH 2.0 would be very acidic). Normal rainwater is slightly acidic at pH 5.6. Acid rain can damage forests, lakes, and buildings.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Which human activity releases sulfur gases that contribute to acid rain?',
+    options:['Planting crops','Burning fossil fuels','Recycling glass','Riding bicycles'],
+    correct:1,
+    explanation:'Burning fossil fuels (especially coal) releases sulfur dioxide. This gas mixes with water vapor in the atmosphere to form sulfuric acid, which falls as acid rain.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Which type of transportation helps REDUCE air pollution?',
+    options:['Driving alone every day','Using public transportation','Leaving cars running','Burning more fuel'],
+    correct:1,
+    explanation:'Using public transportation (buses, trains, trams) puts fewer vehicles on the road, reducing the total amount of exhaust emissions and helping improve air quality.'
+  },
+  {
+    type:'mcq', topic:'Air',
+    q:'Which energy source is RENEWABLE and produces no air pollution when generating electricity?',
+    options:['Coal','Oil','Natural gas','Wind power'],
+    correct:3,
+    explanation:'Wind power is renewable and generates electricity without burning fuel or releasing pollution. It uses the natural energy of moving air to turn turbines.'
+  },
+  // TRUE/FALSE - Water
+  {
+    type:'tf', topic:'Water',
+    q:'Humans use water only for drinking.',
+    correct:false,
+    explanation:'FALSE — Humans use water for many purposes including drinking, cooking, bathing, farming, manufacturing, and generating electricity. Agriculture alone uses about 70% of global freshwater.'
+  },
+  {
+    type:'tf', topic:'Water',
+    q:'Dams can help produce electricity through hydroelectric power.',
+    correct:true,
+    explanation:'TRUE — Hydroelectric dams use the energy of flowing water to spin turbines and generate electricity. It is a clean, renewable source of energy.'
+  },
+  {
+    type:'tf', topic:'Water',
+    q:'Most ocean pollution comes from land-based sources like farms, cities, and industries.',
+    correct:true,
+    explanation:'TRUE — About 80% of ocean pollution actually comes from land-based activities. Runoff from farms (fertilizers, pesticides), urban areas (sewage, litter), and industry all reach the ocean.'
+  },
+  {
+    type:'tf', topic:'Water',
+    q:'Plastic waste in oceans can harm marine animals.',
+    correct:true,
+    explanation:'TRUE — Marine animals can mistake plastic for food or become entangled in plastic waste. This causes injury, illness, and death to sea turtles, seabirds, dolphins, and fish.'
+  },
+  // TRUE/FALSE - Air
+  {
+    type:'tf', topic:'Air',
+    q:'Ozone in the upper atmosphere helps protect living things from UV radiation.',
+    correct:true,
+    explanation:'TRUE — The ozone layer in the stratosphere absorbs most of the Sun\'s harmful ultraviolet (UV) radiation, protecting humans, animals, and plants from UV damage including skin cancer.'
+  },
+  {
+    type:'tf', topic:'Air',
+    q:'CFCs are released naturally from trees and plants.',
+    correct:false,
+    explanation:'FALSE — CFCs (chlorofluorocarbons) are synthetic (man-made) chemicals that were used in refrigerators, air conditioners, and aerosol sprays. They do not occur naturally in nature.'
+  },
+  {
+    type:'tf', topic:'Air',
+    q:'Particulate matter in the air can cause respiratory diseases like asthma and bronchitis.',
+    correct:true,
+    explanation:'TRUE — Tiny particles in polluted air can penetrate deep into the lungs and cause or worsen conditions like asthma, bronchitis, and other respiratory illnesses.'
+  },
+  {
+    type:'tf', topic:'Air',
+    q:'Acid rain only affects humans and has no impact on fish or plants.',
+    correct:false,
+    explanation:'FALSE — Acid rain can severely harm fish by making lake and river water too acidic for them to survive. It also damages forests, kills soil organisms, and corrodes plant leaves.'
+  },
+  // MATCHING
+  {
+    type:'match', topic:'Mixed',
+    q:'Match each term to its correct description.',
+    pairs:[
+      { left:'Aquifer', right:'Underground water storage' },
+      { left:'Algal bloom', right:'Excess nutrients in water' },
+      { left:'Ozone layer', right:'Protects from UV rays' },
+      { left:'Acid rain', right:'Low pH precipitation' },
+    ],
+    explanation:'Great matching! Aquifers store groundwater underground. Algal blooms are caused by nutrient pollution. The ozone layer absorbs UV radiation. Acid rain forms when sulfur and nitrogen gases mix with rainwater.'
+  },
+  // SCENARIO
+  {
+    type:'scenario', topic:'Water',
+    scenario:'A farmer near a river uses large amounts of chemical fertilizers on his crops. After heavy rains, some of these fertilizers wash into the river. A few weeks later, the river is covered in green slime and many fish have died.',
+    q:'What most likely caused the fish to die?',
+    options:['Too much sunlight on the river','An earthquake under the river','Algal bloom caused by fertilizer runoff reducing oxygen','The river froze over'],
+    correct:2,
+    explanation:'When fertilizer nutrients enter the water, they trigger an algal bloom. The algae use up oxygen in the water and block sunlight, creating "dead zones" where fish and other aquatic life cannot survive.'
+  },
+  {
+    type:'scenario', topic:'Air',
+    scenario:'A city has many cars, buses, and factories. On sunny days, people notice a brownish haze over the city. Residents often report eye irritation, and people with asthma have more attacks than usual.',
+    q:'What type of air pollution is most likely causing these problems?',
+    options:['Acid rain','Photochemical smog','A volcanic eruption','Water vapor'],
+    correct:1,
+    explanation:'Photochemical smog forms when vehicle and factory emissions react with sunlight. It creates ground-level ozone and other chemicals that cause eye irritation, breathing problems, and the characteristic brownish haze over cities.'
+  },
+  // FILL IN THE BLANK
+  {
+    type:'fitb', topic:'Water',
+    q:'Complete the sentence: Underground layers of rock that store large amounts of water are called ___________.',
+    answer:'aquifers',
+    hint:'Hint: Starts with "A" — we drill wells to reach them.',
+    explanation:'Aquifers are underground rock formations that hold groundwater. They are a vital source of drinking water for billions of people worldwide.'
+  },
+  {
+    type:'fitb', topic:'Air',
+    q:'Complete the sentence: CFCs damage the ___________ layer in the upper atmosphere.',
+    answer:'ozone',
+    hint:'Hint: Starts with "O" — it absorbs UV radiation.',
+    explanation:'CFCs (chlorofluorocarbons) break down ozone molecules in the stratosphere. The ozone layer is critical for protecting all life on Earth from harmful UV radiation.'
+  },
+];
+
+// ========== GRADE-BASED LANGUAGE ADAPTATION ==========
+function getGradeHint(grade) {
+  const num = parseInt((grade||'').replace(/\D/g,'')) || 6;
+  if (num <= 5) return '(Think carefully about what you learned in class!)';
+  if (num <= 7) return '(Use your science knowledge to answer.)';
+  if (num <= 9) return '(Apply your understanding of environmental science.)';
+  return '(Analyze the question using your scientific knowledge.)';
+}
+
+// ========== SHUFFLE & SELECT 10 QUESTIONS ==========
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let SELECTED_QUESTIONS = [];
+
+function pickQuestions() {
+  // Ensure variety: at least 2 MCQ water, 2 MCQ air, 2 T/F, 1 match, 1 scenario, 1 fitb
+  const mcqWater  = shuffleArray(ALL_QUESTIONS.filter(q=>q.type==='mcq'&&q.topic==='Water')).slice(0,3);
+  const mcqAir    = shuffleArray(ALL_QUESTIONS.filter(q=>q.type==='mcq'&&q.topic==='Air')).slice(0,3);
+  const tf        = shuffleArray(ALL_QUESTIONS.filter(q=>q.type==='tf')).slice(0,2);
+  const match     = shuffleArray(ALL_QUESTIONS.filter(q=>q.type==='match')).slice(0,1);
+  const scenario  = shuffleArray(ALL_QUESTIONS.filter(q=>q.type==='scenario')).slice(0,1);
+  // Total so far: 3+3+2+1+1 = 10
+  SELECTED_QUESTIONS = shuffleArray([...mcqWater, ...mcqAir, ...tf, ...match, ...scenario]);
+}
+
+// ========== BADGE SYSTEM ==========
+const BADGE_DEFS = [
+  { id:'first_correct', label:'First Blood', icon:'⚡', desc:'First correct answer', earned:false },
+  { id:'streak3',       label:'On Fire!',    icon:'🔥', desc:'3 in a row',           earned:false },
+  { id:'perfect5',      label:'Halfway Hero',icon:'🌟', desc:'5/5 correct so far',   earned:false },
+  { id:'no_wrong',      label:'Flawless',    icon:'💎', desc:'No wrong answers',     earned:false },
+  { id:'passed',        label:'Achiever',    icon:'🏆', desc:'Passed the quiz',      earned:false },
+];
+
+function resetBadges() {
+  BADGE_DEFS.forEach(b=>b.earned=false);
+  earnedBadges = [];
+}
+
+function checkBadges() {
+  if (correctCount >= 1 && !BADGE_DEFS[0].earned) awardBadge('first_correct');
+  if (currentStreak >= 3 && !BADGE_DEFS[1].earned) awardBadge('streak3');
+  if (correctCount >= 5 && wrongCount === 0 && !BADGE_DEFS[2].earned) awardBadge('perfect5');
+}
+
+function awardBadge(id) {
+  const b = BADGE_DEFS.find(x=>x.id===id);
+  if (!b || b.earned) return;
+  b.earned = true; earnedBadges.push(b);
+  renderBadges();
+}
+
+function renderBadges() {
+  const row = document.getElementById('badges-row');
+  if (!row) return;
+  row.innerHTML = BADGE_DEFS.map(b=>`
+    <div class="badge-item ${b.earned?'earned':'locked'}">
+      ${b.icon} ${b.label}
+    </div>
+  `).join('');
+}
+
+// ========== SCREENS ==========
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const s = document.getElementById('screen-'+id);
+  if (s) s.classList.add('active');
+}
+
+// ========== REGISTRATION ==========
+function submitRegistration() {
+  let ok = true;
+  const fields = ['name','teacher','school','grade'];
+  fields.forEach(f => {
+    const el = document.getElementById('inp-'+f);
+    const err = document.getElementById('err-'+f);
+    const val = el.value.trim();
+    if (!val) { el.classList.add('error'); err.classList.add('show'); ok = false; }
+    else { el.classList.remove('error'); err.classList.remove('show'); }
+  });
+  if (!ok) return;
+
+  student = {
+    name: document.getElementById('inp-name').value.trim(),
+    teacher: document.getElementById('inp-teacher').value.trim(),
+    school: document.getElementById('inp-school').value.trim(),
+    grade: document.getElementById('inp-grade').value,
+  };
+
+  document.getElementById('intro-student-name').textContent = student.name;
+  document.getElementById('intro-student-details').textContent =
+    `${student.grade} · ${student.school} · Teacher: ${student.teacher}`;
+
+  showScreen('intro');
+}
+
+// ========== GAME START ==========
+function startGame() {
+  score = 0; correctCount = 0; wrongCount = 0;
+  currentQ = 0; wrongQuestions = []; currentStreak = 0;
+  resetBadges();
+  pickQuestions();
+  updateHUD();
+  renderBadges();
+  showScreen('game');
+  loadQuestion();
+}
+
+function updateHUD() {
+  document.getElementById('hud-score').textContent = score;
+  document.getElementById('hud-correct').textContent = correctCount;
+  document.getElementById('hud-wrong').textContent = wrongCount;
+  const pct = currentQ > 0 ? Math.round((correctCount / currentQ)*100) : 0;
+  document.getElementById('hud-pct').textContent = pct + '%';
+  const fillPct = (currentQ / SELECTED_QUESTIONS.length)*100;
+  document.getElementById('progress-fill').style.width = fillPct + '%';
+  document.getElementById('progress-count').textContent = `${Math.min(currentQ+1,SELECTED_QUESTIONS.length)} / ${SELECTED_QUESTIONS.length}`;
+}
+
+// ========== QUESTION RENDERER ==========
+function loadQuestion() {
+  if (currentQ >= SELECTED_QUESTIONS.length) { endGame(); return; }
+  updateHUD();
+  const q = SELECTED_QUESTIONS[currentQ];
+  const area = document.getElementById('question-area');
+  area.innerHTML = '';
+
+  let html = `
+    <div class="question-num">Question ${currentQ+1} of ${SELECTED_QUESTIONS.length} · ${q.topic}</div>
+    <div class="question-type-badge">
+      ${typeLabel(q.type)}
+    </div>
+  `;
+
+  if (q.type === 'scenario') {
+    html += `<div class="scenario-box">${q.scenario}</div>`;
+  }
+
+  html += `<div class="question-text">${q.q}<br><small style="font-size:0.78rem;color:var(--text-light);font-weight:600;">${getGradeHint(student.grade)}</small></div>`;
+
+  if (q.type === 'mcq' || q.type === 'scenario') {
+    html += `<ul class="options-list">` + q.options.map((opt,i)=>`
+      <li>
+        <button class="option-btn" onclick="answerMCQ(${i})" id="opt-${i}">
+          <span class="opt-letter">${'ABCD'[i]}</span>
+          ${opt}
+        </button>
+      </li>
+    `).join('') + `</ul>`;
+
+  } else if (q.type === 'tf') {
+    html += `<div class="tf-row">
+      <button class="tf-btn true-btn" onclick="answerTF(true)" id="tf-true">
+        <span class="tf-icon">✅</span> TRUE
+      </button>
+      <button class="tf-btn false-btn" onclick="answerTF(false)" id="tf-false">
+        <span class="tf-icon">❌</span> FALSE
+      </button>
+    </div>`;
+
+  } else if (q.type === 'fitb') {
+    html += `
+      <div class="fitb-container">
+        <p style="font-size:0.85rem;color:var(--text-light);font-weight:600;">${q.hint}</p>
+        <input type="text" class="fitb-input" id="fitb-input"
+          placeholder="Type your answer here…"
+          onkeydown="if(event.key==='Enter')answerFITB()" />
+        <button class="btn btn-primary" onclick="answerFITB()">✔ Submit Answer</button>
+      </div>`;
+
+  } else if (q.type === 'match') {
+    selectedMatchLeft = null; matchedPairs = 0; matchCorrectCount = 0;
+    const pairs = shuffleArray(q.pairs);
+    const rightItems = shuffleArray([...q.pairs].map(p=>p.right));
+    html += `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div class="match-col-label">📌 Terms</div>
+          <div class="match-items" id="match-left">
+            ${pairs.map((p,i)=>`
+              <div class="match-item left-item" id="ml-${i}" data-idx="${i}" data-val="${p.left}" onclick="selectLeft(${i})">
+                ${p.left}
+              </div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="match-col-label">📖 Descriptions</div>
+          <div class="match-items" id="match-right">
+            ${rightItems.map((r,i)=>`
+              <div class="match-item right-item" id="mr-${i}" data-val="${r}" onclick="selectRight(${i})">
+                ${r}
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <p id="match-status" style="text-align:center;margin-top:12px;font-size:0.85rem;font-weight:700;color:var(--text-light);">
+        👆 Click a term, then click its matching description.
+      </p>
+    `;
+  }
+
+  area.innerHTML = html;
+  area.classList.add('slide-in');
+  setTimeout(()=>area.classList.remove('slide-in'), 400);
+}
+
+function typeLabel(type) {
+  const labels = {
+    mcq:'🔘 Multiple Choice', tf:'✅ True or False',
+    fitb:'✏️ Fill in the Blank', match:'🔗 Matching',
+    scenario:'🔍 Scenario'
+  };
+  return labels[type] || type;
+}
+
+// ========== ANSWER HANDLERS ==========
+function answerMCQ(idx) {
+  const q = SELECTED_QUESTIONS[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b=>b.disabled=true);
+  const isCorrect = idx === q.correct;
+
+  btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    btns[q.correct].classList.add('reveal');
+    playWrong();
+    wrongQuestions.push(`Q${currentQ+1}`);
+    wrongCount++; currentStreak = 0;
+  } else {
+    playCorrect();
+    score += 10; correctCount++; currentStreak++;
+    checkBadges();
+  }
+
+  showFeedback(isCorrect, q.explanation, isCorrect?'+10 Points':'No Points');
+}
+
+function answerTF(answer) {
+  const q = SELECTED_QUESTIONS[currentQ];
+  const tBtn = document.getElementById('tf-true');
+  const fBtn = document.getElementById('tf-false');
+  tBtn.disabled = fBtn.disabled = true;
+  const isCorrect = answer === q.correct;
+
+  if (answer === true) {
+    tBtn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) fBtn.classList.add('reveal');
+  } else {
+    fBtn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) tBtn.classList.add('reveal');
+  }
+
+  if (!isCorrect) { playWrong(); wrongQuestions.push(`Q${currentQ+1}`); wrongCount++; currentStreak = 0; }
+  else { playCorrect(); score += 10; correctCount++; currentStreak++; checkBadges(); }
+
+  showFeedback(isCorrect, q.explanation, isCorrect?'+10 Points':'No Points');
+}
+
+function answerFITB() {
+  const q = SELECTED_QUESTIONS[currentQ];
+  const inp = document.getElementById('fitb-input');
+  const userAns = inp.value.trim().toLowerCase().replace(/[^a-z0-9\s]/g,'');
+  const correct = q.answer.toLowerCase().replace(/[^a-z0-9\s]/g,'');
+  const isCorrect = userAns === correct || userAns.includes(correct) || correct.includes(userAns);
+
+  inp.disabled = true;
+  inp.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (!isCorrect) {
+    playWrong();
+    wrongQuestions.push(`Q${currentQ+1}`);
+    wrongCount++; currentStreak = 0;
+    document.querySelector('.fitb-container button').disabled = true;
+  } else {
+    playCorrect(); score += 10; correctCount++; currentStreak++;
+    checkBadges();
+    document.querySelector('.fitb-container button').disabled = true;
+  }
+
+  showFeedback(isCorrect, `Correct answer: "${q.answer}". ${q.explanation}`, isCorrect?'+10 Points':'No Points');
+}
+
+// --- Matching ---
+let matchLeftSelected = null;
+
+function selectLeft(idx) {
+  const el = document.getElementById('ml-'+idx);
+  if (el.classList.contains('matched-correct') || el.classList.contains('matched-wrong')) return;
+
+  document.querySelectorAll('.left-item').forEach(e=>{
+    if (!e.classList.contains('matched-correct') && !e.classList.contains('matched-wrong'))
+      e.classList.remove('selected-left');
+  });
+
+  el.classList.add('selected-left');
+  matchLeftSelected = idx;
+  document.getElementById('match-status').textContent = '👆 Now click the matching description on the right.';
+}
+
+function selectRight(idx) {
+  if (matchLeftSelected === null) {
+    document.getElementById('match-status').textContent = '⚠️ Please click a term on the left first!';
+    return;
+  }
+  const q = SELECTED_QUESTIONS[currentQ];
+  const leftEl = document.getElementById('ml-'+matchLeftSelected);
+  const rightEl = document.getElementById('mr-'+idx);
+  if (rightEl.classList.contains('matched-correct') || rightEl.classList.contains('matched-wrong')) return;
+
+  const leftVal = leftEl.getAttribute('data-val');
+  const rightVal = rightEl.getAttribute('data-val');
+
+  // Check if pair is correct
+  const isCorrect = q.pairs.some(p => p.left === leftVal && p.right === rightVal);
+
+  leftEl.classList.remove('selected-left');
+  leftEl.disabled = true;
+  rightEl.disabled = true;
+
+  if (isCorrect) {
+    leftEl.classList.add('matched-correct');
+    rightEl.classList.add('matched-correct');
+    matchCorrectCount++;
+    playTone(659,'triangle',0.1,0.2);
+  } else {
+    leftEl.classList.add('matched-wrong');
+    rightEl.classList.add('matched-wrong');
+    playTone(277,'sawtooth',0.1,0.2);
+    // Re-enable after flash
+    setTimeout(()=>{
+      leftEl.classList.remove('matched-wrong'); leftEl.disabled = false;
+      rightEl.classList.remove('matched-wrong'); rightEl.disabled = false;
+    }, 600);
+  }
+
+  matchLeftSelected = null;
+  matchedPairs++;
+
+  const totalPairs = q.pairs.length;
+  document.getElementById('match-status').textContent =
+    isCorrect ? `✅ Correct match! (${matchCorrectCount}/${totalPairs})` : '❌ Wrong match! Try again.';
+
+  if (matchCorrectCount === totalPairs) {
+    // All matched correctly
+    const isAllCorrect = true;
+    playCorrect(); score += 10; correctCount++; currentStreak++;
+    checkBadges();
+    showFeedback(true, q.explanation, '+10 Points');
+  }
+}
+
+// ========== FEEDBACK ==========
+function showFeedback(isCorrect, explanation, pointsText) {
+  document.getElementById('fb-icon').textContent = isCorrect ? '🎉' : '😅';
+  document.getElementById('fb-title').textContent = isCorrect ? 'Correct! Great job! 🌟' : 'Not quite! 🔍';
+  document.getElementById('fb-title').className = 'feedback-title ' + (isCorrect ? 'correct' : 'wrong');
+  document.getElementById('fb-points').textContent = pointsText;
+  document.getElementById('fb-points').style.background = isCorrect ?
+    'linear-gradient(135deg,#ffd600,#ffa000)' :
+    'linear-gradient(135deg,#ef9a9a,#e53935)';
+  document.getElementById('fb-explanation').textContent = explanation;
+  document.getElementById('feedbackOverlay').classList.add('show');
+}
+
+function closeFeedback() {
+  document.getElementById('feedbackOverlay').classList.remove('show');
+  currentQ++;
+  updateHUD();
+  if (currentQ >= SELECTED_QUESTIONS.length) { endGame(); }
+  else { loadQuestion(); }
+}
+
+// ========== END GAME ==========
+function endGame() {
+  const finalPct = Math.round((correctCount / SELECTED_QUESTIONS.length)*100);
+  const passed = finalPct >= 50;
+
+  if (!passed) {
+    // Show retry screen
+    document.getElementById('retry-message').textContent =
+      `You scored ${correctCount}/${SELECTED_QUESTIONS.length} (${finalPct}%). You need at least 50% to pass. ` +
+      `Review the questions below and try again!`;
+    const wrongList = wrongQuestions.map((qn,i)=>{
+      const qIdx = parseInt(qn.replace('Q',''))-1;
+      const q = SELECTED_QUESTIONS[qIdx];
+      return q ? `${qn}: ${q.q}` : qn;
+    });
+    document.getElementById('retry-wrong-list').innerHTML = wrongList.map(l=>`• ${l}`).join('<br>');
+    showScreen('retry');
+    return;
+  }
+
+  if (passed && !BADGE_DEFS[4].earned) awardBadge('passed');
+  if (wrongCount === 0 && !BADGE_DEFS[3].earned) awardBadge('no_wrong');
+
+  playComplete();
+  launchConfetti();
+
+  // Results screen
+  document.getElementById('result-score-num').textContent = correctCount;
+  const scoreCircle = document.getElementById('result-score-circle');
+  scoreCircle.className = 'result-big-score ' + (passed ? 'pass' : 'fail');
+
+  const resultTitle = document.getElementById('result-title');
+  resultTitle.textContent = passed ? (finalPct >= 80 ? '🌟 Excellent Work!' : '🎉 Well Done!') : '💪 Keep Trying!';
+  resultTitle.className = 'result-title ' + (passed ? 'pass' : 'fail');
+
+  document.getElementById('result-subtitle').textContent = passed
+    ? `You passed with ${finalPct}%! Here are your results.`
+    : `You scored ${finalPct}%. You need 50% to pass.`;
+
+  document.getElementById('stat-pct').textContent = finalPct + '%';
+  document.getElementById('stat-correct').textContent = correctCount;
+  document.getElementById('stat-wrong').textContent = wrongCount;
+  document.getElementById('stat-attempt').textContent = attemptNumber;
+  document.getElementById('stat-wrong-qs').textContent = wrongQuestions.length ? wrongQuestions.join(', ') : 'None! Perfect!';
+
+  // Result badges
+  const rb = document.getElementById('result-badges-row');
+  rb.innerHTML = BADGE_DEFS.filter(b=>b.earned).map(b=>`
+    <div class="badge-item earned">${b.icon} ${b.label}</div>
+  `).join('') || '<span style="color:var(--text-light);font-size:0.85rem;font-weight:600;">Complete the quiz to earn badges!</span>';
+
+  showScreen('results');
+  sendToSheets(passed, finalPct);
+}
+
+// ========== RETRY ==========
+function retryQuiz() {
+  attemptNumber++;
+  startGame();
+}
+
+// ========== SEND TO GOOGLE SHEETS ==========
+function sendToSheets(passed, pct) {
+  const overlay = document.getElementById('sendingOverlay');
+  overlay.classList.add('show');
+
+  const payload = {
+    studentName: student.name,
+    teacherName: student.teacher,
+    schoolName: student.school,
+    grade: student.grade,
+    score: `${correctCount}/${SELECTED_QUESTIONS.length}`,
+    percentage: pct + '%',
+    result: passed ? 'Pass' : 'Fail',
+    wrongQuestions: wrongQuestions.join(', ') || 'None',
+    correctAnswers: correctCount,
+    wrongAnswers: wrongCount,
+    attemptNumber: attemptNumber,
+  };
+
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(()=>{
+    document.getElementById('sendingText').textContent = '✅ Results saved to Google Sheets!';
+    setTimeout(()=>overlay.classList.remove('show'), 1800);
+  })
+  .catch(()=>{
+    document.getElementById('sendingText').textContent = '⚠️ Could not save results. Check your internet.';
+    setTimeout(()=>overlay.classList.remove('show'), 2500);
+  });
+}
+
+// ========== CERTIFICATE ==========
+function fillCertificate() {
+  const finalPct = Math.round((correctCount / SELECTED_QUESTIONS.length)*100);
+  const passed = finalPct >= 50;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+
+  document.getElementById('cert-name').textContent = student.name;
+  document.getElementById('cert-teacher').textContent = student.teacher;
+  document.getElementById('cert-teacher-sig').textContent = student.teacher;
+  document.getElementById('cert-school').textContent = student.school;
+  document.getElementById('cert-grade').textContent = student.grade;
+  document.getElementById('cert-date').textContent = dateStr;
+  document.getElementById('cert-date-footer').textContent = dateStr;
+  document.getElementById('cert-pct').textContent = finalPct + '%';
+  document.getElementById('cert-score').textContent = `${correctCount} out of ${SELECTED_QUESTIONS.length} correct`;
+
+  const resBadge = document.getElementById('cert-result-badge');
+  resBadge.textContent = passed ? '✅ PASS' : '❌ FAIL';
+  resBadge.className = 'cert-score-badge ' + (passed ? 'pass' : 'fail');
+}
+
+function showCertificate() {
+  fillCertificate();
+  const area = document.getElementById('certificate-area');
+  area.style.display = 'block';
+  area.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function downloadCertificate() {
+  fillCertificate();
+  const area = document.getElementById('certificate-area');
+  area.style.display = 'block';
+
+  // Use print dialog for saving as PDF
+  const style = document.createElement('style');
+  style.id = 'print-style';
+  style.textContent = `
+    @media print {
+      body > * { display: none !important; }
+      #certificate-area { display: block !important; }
+      #print-style { display: none !important; }
+    }
+  `;
+  document.head.appendChild(style);
+  window.print();
+  setTimeout(()=>{
+    const s = document.getElementById('print-style');
+    if(s) s.remove();
+  }, 1000);
+}
+
+// ========== CONFETTI ==========
+function launchConfetti() {
+  const colors = ['#1a73e8','#00c853','#ffd600','#e91e63','#7c4dff','#00bcd4','#ff9800'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.top = '-20px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.width = el.style.height = (8 + Math.random()*8) + 'px';
+      el.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      el.style.animationDuration = (1.5+Math.random()*2) + 's';
+      el.style.animationDelay = Math.random()*0.5 + 's';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 4000);
+    }, i*30);
+  }
+}
+
+// ========== INIT ==========
+window.addEventListener('load', ()=>{
+  renderBadges();
+});
+</script>
+
+</body>
+</html>
